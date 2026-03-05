@@ -225,7 +225,7 @@ start_time = time.time()
 
 
 #Creating variables to track progress
-epochs = 5
+epochs = 2
 train_losses = []
 test_losses = []
 train_correct = []
