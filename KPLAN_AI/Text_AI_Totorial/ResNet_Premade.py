@@ -56,72 +56,72 @@ class ResNet18(nn.Module):
         self.relu = nn.ReLU()
 
         # BLOCK-1 (starting block) input=(224x224) output=(56x56)
-        self.conv1 = nn.Conv2d(in_channels=1, out_channels=64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3))
-        self.batchnorm1 = nn.BatchNorm2d(64)
-        self.maxpool1 = nn.MaxPool2d(kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        self.conv1 = nn.Conv2d(in_channels=1, out_channels=6, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        self.batchnorm1 = nn.BatchNorm2d(6)
+        self.maxpool1 = nn.MaxPool2d(kernel_size=(2, 2), stride=(1, 1), padding=(1, 1))
 
         # BLOCK-2 (1) input=(56x56) output = (56x56)
-        self.conv2_1_1 = nn.Conv2d(in_channels=64, out_channels=64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm2_1_1 = nn.BatchNorm2d(64)
-        self.conv2_1_2 = nn.Conv2d(in_channels=64, out_channels=64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm2_1_2 = nn.BatchNorm2d(64)
+        self.conv2_1_1 = nn.Conv2d(in_channels=6, out_channels=6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm2_1_1 = nn.BatchNorm2d(6)
+        self.conv2_1_2 = nn.Conv2d(in_channels=6, out_channels=6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm2_1_2 = nn.BatchNorm2d(6)
         self.dropout2_1 = nn.Dropout(p=self.dropout_percentage)
         # BLOCK-2 (2)
-        self.conv2_2_1 = nn.Conv2d(in_channels=64, out_channels=64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm2_2_1 = nn.BatchNorm2d(64)
-        self.conv2_2_2 = nn.Conv2d(in_channels=64, out_channels=64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm2_2_2 = nn.BatchNorm2d(64)
+        self.conv2_2_1 = nn.Conv2d(in_channels=6, out_channels=6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm2_2_1 = nn.BatchNorm2d(6)
+        self.conv2_2_2 = nn.Conv2d(in_channels=6, out_channels=6, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm2_2_2 = nn.BatchNorm2d(6)
         self.dropout2_2 = nn.Dropout(p=self.dropout_percentage)
 
         # BLOCK-3 (1) input=(56x56) output = (28x28)
-        self.conv3_1_1 = nn.Conv2d(in_channels=64, out_channels=128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
-        self.batchnorm3_1_1 = nn.BatchNorm2d(128)
-        self.conv3_1_2 = nn.Conv2d(in_channels=128, out_channels=128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm3_1_2 = nn.BatchNorm2d(128)
-        self.concat_adjust_3 = nn.Conv2d(in_channels=64, out_channels=128, kernel_size=(1, 1), stride=(2, 2),
+        self.conv3_1_1 = nn.Conv2d(in_channels=6, out_channels=12, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        self.batchnorm3_1_1 = nn.BatchNorm2d(12)
+        self.conv3_1_2 = nn.Conv2d(in_channels=12, out_channels=12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm3_1_2 = nn.BatchNorm2d(12)
+        self.concat_adjust_3 = nn.Conv2d(in_channels=6, out_channels=12, kernel_size=(1, 1), stride=(2, 2),
                                          padding=(0, 0))
         self.dropout3_1 = nn.Dropout(p=self.dropout_percentage)
         # BLOCK-3 (2)
-        self.conv3_2_1 = nn.Conv2d(in_channels=128, out_channels=128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm3_2_1 = nn.BatchNorm2d(128)
-        self.conv3_2_2 = nn.Conv2d(in_channels=128, out_channels=128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm3_2_2 = nn.BatchNorm2d(128)
+        self.conv3_2_1 = nn.Conv2d(in_channels=12, out_channels=12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm3_2_1 = nn.BatchNorm2d(12)
+        self.conv3_2_2 = nn.Conv2d(in_channels=12, out_channels=12, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm3_2_2 = nn.BatchNorm2d(12)
         self.dropout3_2 = nn.Dropout(p=self.dropout_percentage)
 
         # BLOCK-4 (1) input=(28x28) output = (14x14)
-        self.conv4_1_1 = nn.Conv2d(in_channels=128, out_channels=256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
-        self.batchnorm4_1_1 = nn.BatchNorm2d(256)
-        self.conv4_1_2 = nn.Conv2d(in_channels=256, out_channels=256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm4_1_2 = nn.BatchNorm2d(256)
-        self.concat_adjust_4 = nn.Conv2d(in_channels=128, out_channels=256, kernel_size=(1, 1), stride=(2, 2),
+        self.conv4_1_1 = nn.Conv2d(in_channels=12, out_channels=24, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        self.batchnorm4_1_1 = nn.BatchNorm2d(24)
+        self.conv4_1_2 = nn.Conv2d(in_channels=24, out_channels=24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm4_1_2 = nn.BatchNorm2d(24)
+        self.concat_adjust_4 = nn.Conv2d(in_channels=12, out_channels=24, kernel_size=(1, 1), stride=(2, 2),
                                          padding=(0, 0))
         self.dropout4_1 = nn.Dropout(p=self.dropout_percentage)
         # BLOCK-4 (2)
-        self.conv4_2_1 = nn.Conv2d(in_channels=256, out_channels=256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm4_2_1 = nn.BatchNorm2d(256)
-        self.conv4_2_2 = nn.Conv2d(in_channels=256, out_channels=256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm4_2_2 = nn.BatchNorm2d(256)
+        self.conv4_2_1 = nn.Conv2d(in_channels=24, out_channels=24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm4_2_1 = nn.BatchNorm2d(24)
+        self.conv4_2_2 = nn.Conv2d(in_channels=24, out_channels=24, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm4_2_2 = nn.BatchNorm2d(24)
         self.dropout4_2 = nn.Dropout(p=self.dropout_percentage)
 
         # BLOCK-5 (1) input=(14x14) output = (7x7)
-        self.conv5_1_1 = nn.Conv2d(in_channels=256, out_channels=512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
-        self.batchnorm5_1_1 = nn.BatchNorm2d(512)
-        self.conv5_1_2 = nn.Conv2d(in_channels=512, out_channels=512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm5_1_2 = nn.BatchNorm2d(512)
-        self.concat_adjust_5 = nn.Conv2d(in_channels=256, out_channels=512, kernel_size=(1, 1), stride=(2, 2),
+        self.conv5_1_1 = nn.Conv2d(in_channels=24, out_channels=48, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+        self.batchnorm5_1_1 = nn.BatchNorm2d(48)
+        self.conv5_1_2 = nn.Conv2d(in_channels=48, out_channels=48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm5_1_2 = nn.BatchNorm2d(48)
+        self.concat_adjust_5 = nn.Conv2d(in_channels=24, out_channels=48, kernel_size=(1, 1), stride=(2, 2),
                                          padding=(0, 0))
         self.dropout5_1 = nn.Dropout(p=self.dropout_percentage)
         # BLOCK-5 (2)
-        self.conv5_2_1 = nn.Conv2d(in_channels=512, out_channels=512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm5_2_1 = nn.BatchNorm2d(512)
-        self.conv5_2_2 = nn.Conv2d(in_channels=512, out_channels=512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
-        self.batchnorm5_2_2 = nn.BatchNorm2d(512)
+        self.conv5_2_1 = nn.Conv2d(in_channels=48, out_channels=48, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+        self.batchnorm5_2_1 = nn.BatchNorm2d(48)
+        self.conv5_2_2 = nn.Conv2d(in_channels=48, out_channels=48, kernel_size=(3, 3), stride=(1, 1), padding=(0, 0))
+        self.batchnorm5_2_2 = nn.BatchNorm2d(48)
         self.dropout5_2 = nn.Dropout(p=self.dropout_percentage)
 
         # Final Block input=(7x7)
-        self.avgpool = nn.AvgPool2d(kernel_size=(1, 1), stride=(1, 1))
-        self.fc = nn.Linear(in_features=1 * 1 * 512, out_features=1000)
-        self.out = nn.Linear(in_features=1000, out_features=n_classes)
+        self.avgpool = nn.AvgPool2d(kernel_size=(2, 2), stride=(1, 1))
+        #self.fc = nn.Linear(in_features=1 * 1 * 48, out_features=100)
+        self.out = nn.Linear(in_features=48, out_features=n_classes)
         # END
 
     def forward(self, x):
@@ -176,7 +176,9 @@ class ResNet18(nn.Module):
         op4 = self.relu(x + op4_1)
 
         # block5 - 1[Convolution Block]
-        x = self.relu(self.batchnorm5_1_1(self.conv5_1_1(op4)))  # conv5_1
+        x = self.conv5_1_1(op4)
+        x = self.batchnorm5_1_1(x)#!!! 48, should be 24
+        x = self.relu(x)  # conv5_1
         x = self.batchnorm5_1_2(self.conv5_1_2(x))  # conv5_1
         x = self.dropout5_1(x)
         # block5 - Adjust
@@ -191,10 +193,10 @@ class ResNet18(nn.Module):
         op5 = self.relu(x + op5_1)
 
         # FINAL BLOCK - classifier
-        x = self.avgpool(op5)#ERRORRRRRRR!!!!!!
+        x = self.avgpool(op5)
         x = x.reshape(x.shape[0], -1)
         #x = self.fc(x)
-        x = self.out(x)
+        x = self.out(x)#ERRORRRRRRR!!!!!!
 
         return x
 
@@ -205,11 +207,16 @@ model = ResNet18(27)
 
 #Loss function optimizer
 criterion = nn.CrossEntropyLoss()
-optimizer = torch.optim.Adam(model.parameters(), lr=0.001)#change to rmsprop or vanilla or sgt torch optim sgt
+optimizer = torch.optim.RMSprop(model.parameters(), lr=0.001)#change to rmsprop or vanilla or sgt torch optim sgt
 print('JO: Loss Function optimizer defined')
 
 #-------------------------------------
 #-------------------------------------
+
+
+device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+print(f"Device: {device}")
+model.to(device)
 
 #TRAINING
 
@@ -232,6 +239,7 @@ for i in range(epochs):
 
     #Actual Training
     for b,(X_train, y_train) in enumerate(train_loader):
+        inputs, labels = X_train.to(device), y_train.to(device)  # Move tensors to cpu or gpu
         #y_train = y_train - 1
         b+=1 #start batches at 1
         y_pred = model(X_train)#2d, not flat. Getting predicted values
@@ -270,6 +278,30 @@ current_time = time.time()
 total = current_time - start_time
 print(f'Training Lasted: {total/60} minutes')
 
+#VISUALIZE TRAINING
+plt.figure(figsize=(10, 5))
+plt.plot(train_losses)
+plt.title('Training Loss')
+plt.xlabel('Training Steps (x100)')
+plt.ylabel('Loss')
+plt.grid(True)
+plt.show()
 
 
+#EVALUATION
+
+model.eval()
+correct = 0
+total = 0
+
+with torch.no_grad():
+    for X_test, y_test in test_loader:
+        X_test, y_test = images.to(device), labels.to(device)
+        outputs = model(images)
+        _, predicted = torch.max(outputs.data, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+accuracy = 100 * correct / total
+print(f"Accuracy on Test Set: {accuracy:.2f}%")
 
